@@ -45,6 +45,10 @@ router.get("/", async (req, res) => {
     $inc: { points: 1 },
   };
 
+  // log the url and tags
+  console.log("url:", singleRandomGif.url);
+  console.log("tags:", singleRandomGif.tags);
+
   let doc = await Gif.findOneAndUpdate(filter, update, {
     new: true,
   });
