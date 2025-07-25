@@ -27,8 +27,10 @@ router.get("/", async (req, res) => {
   if (count < 0) {
     count = 0;
   }
+  if (count > 10) {
+    count = 10;
+  }
   if (count && count > 0) {
-    count = count + 1;
     const randomGifs = await Gif.aggregate([{ $sample: { size: count } }]);
     res.send(randomGifs);
     return;
